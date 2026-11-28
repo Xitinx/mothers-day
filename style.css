@@ -1,0 +1,673 @@
+/* Основные настройки */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #F4EEDC;
+    color: #1B5F82;
+}
+
+/* Первый экран */
+
+.welcome {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Контент */
+
+.content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 600px;
+    padding: 30px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+/* Заголовок */
+
+h1 {
+    font-size: clamp(42px, 10vw, 76px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: 2px;
+}
+
+/* Подзаголовок */
+
+.subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(20px, 4vw, 27px);
+    line-height: 1.15;
+
+    margin-top: 25px;
+    max-width: 550px;
+}
+
+/* Стрелка */
+
+.arrow {
+    font-size: 75px;
+    font-weight: 300;
+    line-height: 1;
+
+    margin-top: 45px;
+    margin-bottom: 35px;
+
+    animation: arrowMove 1.5s infinite ease-in-out;
+}
+
+/* Кнопка */
+
+.gift-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: min(320px, 85vw);
+    min-height: 100px;
+
+    padding: 20px;
+
+    background-color: #1B5F82;
+    color: #F4EEDC;
+
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 600;
+
+    border-radius: 100px;
+
+    animation: pulse 2s infinite;
+    transition: background-color 0.3s;
+
+    border: none;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.gift-button:hover {
+    background-color: #164D6A;
+}
+
+/* Пульсация */
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 25px 8px rgba(74, 150, 195, 0.20);
+    }
+
+    50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 45px 18px rgba(74, 150, 195, 0.40);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 25px 8px rgba(74, 150, 195, 0.20);
+    }
+}
+
+/* Движение стрелки */
+
+@keyframes arrowMove {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(12px);
+    }
+}
+
+/* Декоративные волны */
+
+.wave {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Верхняя волна */
+
+.wave-top {
+    top: 0;
+    left: 0;
+
+    width: 280px;
+    height: 270px;
+
+    background-color: #86B5D0;
+
+    border-bottom-right-radius: 75% 65%;
+}
+
+/* Нижняя волна */
+
+.wave-bottom {
+    right: 0;
+    bottom: 0;
+
+    width: 320px;
+    height: 250px;
+
+    background-color: #86B5D0;
+
+    border-top-left-radius: 75% 65%;
+}
+
+/* Адаптация для небольших телефонов */
+
+@media (max-width: 480px) {
+
+    .content {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+
+    .subtitle {
+        margin-top: 20px;
+    }
+
+    .arrow {
+        margin-top: 35px;
+        margin-bottom: 25px;
+        font-size: 65px;
+    }
+
+    .gift-button {
+        min-height: 85px;
+        font-size: 20px;
+    }
+
+    .wave-top {
+        width: 210px;
+        height: 210px;
+    }
+
+    .wave-bottom {
+        width: 230px;
+        height: 190px;
+    }
+}
+
+/* ВТОРАЯ СТРАНИЦА */
+
+.next-page {
+    background: #F4EEDC;
+    color: #1B5F82;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.mother-content {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 25px 27px 40px;
+}
+
+/* Заголовок */
+
+.mother-header {
+    margin-bottom: 18px;
+}
+
+.mother-header h1 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    white-space: nowrap;
+}
+
+.mother-header p {
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 0;
+}
+
+/* Фото + текст */
+
+.mother-block {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    gap: 12px;
+    align-items: start;
+    margin-bottom: 25px;
+}
+
+.mother-block img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 9px;
+    display: block;
+}
+
+.mother-block p {
+    font-size: 15px;
+    line-height: 1.35;
+    margin: 12px 0 0;
+    white-space: pre-line;
+}
+
+/* Второй блок */
+
+.mother-block:nth-of-type(2) img {
+    height: 215px;
+}
+
+.mother-block:nth-of-type(2) p {
+    margin-top: 5px;
+}
+
+/* Телефон */
+
+@media (max-width: 400px) {
+
+    .mother-content {
+        padding: 25px 27px 30px;
+    }
+
+    .mother-header h1 {
+        font-size: 21px;
+    }
+
+    .mother-block {
+        grid-template-columns: 36% 1fr;
+        gap: 11px;
+    }
+
+    .mother-block img {
+        height: 185px;
+    }
+
+    .mother-block p {
+        font-size: 14.5px;
+    }
+
+    .mother-block:nth-of-type(2) img {
+        height: 215px;
+    }
+}
+
+/* КОНВЕРТ */
+
+.envelope-section {
+    width: 100%;
+    padding: 5px 25px 100px;
+    text-align: center;
+    position: relative;
+}
+
+.envelope-section h2 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-size: 23px;
+    font-weight: 600;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.envelope-hint {
+    font-family: 'Caveat', cursive;
+    font-size: 30px;
+    margin: 12px 0 25px;
+}
+
+.envelope-image {
+    width: 85%;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+.envelope-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ГАЛЕРЕЯ */
+
+.mother-gallery {
+    padding: 0 27px 60px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.gallery-heading {
+    margin-bottom: 18px;
+}
+
+.gallery-heading h2 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.gallery-heading p {
+    font-size: 14px;
+    margin: 5px 0 0;
+    line-height: 1.4;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+}
+
+.gallery-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.gallery-column img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Повторяющаяся надпись */
+
+.love-repeat {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    line-height: 0.95;
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-size: 60px;
+    font-weight: 500;
+    letter-spacing: -1px;
+    margin-top: 3px;
+}
+
+.love-repeat span {
+    white-space: nowrap;
+}
+
+.love-repeat span:nth-child(2) {
+    opacity: 0.85;
+}
+
+.love-repeat span:nth-child(3) {
+    opacity: 0.7;
+}
+
+.love-repeat span:nth-child(4) {
+    opacity: 0.5;
+}
+
+.love-repeat span:nth-child(5) {
+    opacity: 0.3;
+}
+
+.love-repeat span:nth-child(6) {
+    opacity: 0.15;
+}
+
+/* ФОН И ДЕКОР */
+
+.next-page {
+    position: relative;
+    isolation: isolate;
+}
+
+.page-decor {
+    position: absolute;
+    inset: 0;
+    height: 2400px;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Звёзды */
+
+.decor-item {
+    position: absolute;
+    color: #84B3CE;
+    font-family: Arial, sans-serif;
+}
+
+.star {
+    line-height: 1;
+}
+
+.star-1 {
+    top: 35px;
+    right: 28px;
+    font-size: 28px;
+}
+
+.star-2 {
+    top: 230px;
+    left: 12px;
+    font-size: 23px;
+}
+
+.star-3 {
+    top: 490px;
+    right: 25px;
+    font-size: 35px;
+}
+
+.star-4 {
+    top: 850px;
+    left: 20px;
+    font-size: 28px;
+}
+
+.star-5 {
+    top: 1400px;
+    right: 15px;
+    font-size: 30px;
+}
+
+.star-6 {
+    top: 1900px;
+    left: 30px;
+    font-size: 24px;
+}
+
+/* Пунктирные линии */
+
+.decor-line {
+    position: absolute;
+    display: block;
+    height: 1px;
+    border-top: 2px dotted #84B3CE;
+    opacity: 0.65;
+}
+
+.line-1 {
+    top: 450px;
+    left: -60px;
+    width: 180px;
+    transform: rotate(-20deg);
+}
+
+.line-2 {
+    top: 1050px;
+    right: -30px;
+    width: 200px;
+    transform: rotate(-17deg);
+}
+
+.line-3 {
+    top: 1750px;
+    left: -40px;
+    width: 180px;
+    transform: rotate(15deg);
+}
+
+/* Волнистая линия */
+
+.decor-waves {
+    position: absolute;
+    top: 0;
+    right: -100px;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.mother-content,
+.envelope-section,
+.mother-gallery {
+    position: relative;
+    z-index: 1;
+}
+
+.page-decor {
+    z-index: 0;
+}
+
+
+/* КОНВЕРТ */
+
+.envelope-image {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-image img {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.envelope-image:hover img {
+    transform: scale(1.04);
+}
+
+.envelope-image:active img {
+    transform: scale(0.97);
+}
+
+/* ЗАТЕМНЕНИЕ */
+
+.letter-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(15, 35, 48, 0.75);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.4s ease,
+                visibility 0.4s ease;
+}
+
+/* Открытое письмо */
+
+.letter-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Контейнер */
+
+.letter-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.4s ease;
+}
+
+.letter-overlay.active .letter-container {
+    transform: translateY(0) scale(1);
+}
+
+/* Картинка письма */
+
+.letter-img {
+    display: block;
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+/* Кнопка на письме */
+
+.back-button {
+    position: absolute;
+    bottom: 7%;
+
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #1B5F82;
+    color: #F4EEDC;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: #164D6A;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 480px) {
+    .letter-container {
+        max-width: 340px;
+    }
+
+    .back-button {
+        font-size: 12px;
+        padding: 10px 20px;
+    }
+}
